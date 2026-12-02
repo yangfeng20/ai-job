@@ -530,7 +530,7 @@ class BossPlatform extends AbsPlatform {
 
         if (pushResp.data.code === PushResultStatus.FAIL && pushResp.data?.zpData?.bizData?.chatRemindDialog?.content) {
             // 过滤开聊提示，实际投递成功
-            if (pushResp.data?.zpData?.bizData?.chatRemindDialog?.content.include("您今天已与120位BOSS沟通")) {
+            if (pushResp.data?.zpData?.bizData?.chatRemindDialog?.content.includes("您今天已与120位BOSS沟通")) {
                 logger.debug(`当天已投递超过120次 工作【${jobTitle}】已修正为投递成功`)
                 return {
                     code: PushResultStatus.SUCCESS,
